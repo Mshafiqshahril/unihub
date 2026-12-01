@@ -1,0 +1,60 @@
+name: unihub_v26_9_1
+description: "UniHub - Marketplace, Lost & Found, My Circle untuk komuniti kampus."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ==================== UI ====================
+  cupertino_icons: ^1.0.8
+
+  # ==================== FIREBASE ====================
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+  firebase_storage: ^12.3.4
+
+  # ==================== MEDIA ====================
+  image_picker: ^1.1.2              # Pick gambar dari camera/gallery
+  audioplayers: ^6.1.0              # Sound effect (bunyi boot masa logo muncul)
+
+  # ==================== UTILITIES ====================
+  cached_network_image: ^3.4.1      # Load gambar dengan cache (performance)
+  intl: ^0.19.0                     # Format tarikh/harga (RM 25.00, 12 Jan 2025)
+  firebase_messaging: ^15.2.10
+  flutter_local_notifications: ^22.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.1   # Generate icon app dari logo
+
+# ==================== APP ICON ====================
+# Lepas ubah logo, run: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/app_icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/app_icon_foreground.png"
+  min_sdk_android: 21
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/logo.png
+    - assets/images/background.jpg
+    - assets/images/background_ukm.jpg
+    - assets/images/background_upm.jpg
+    - assets/images/background_um.jpg
+    - assets/images/background_uitm.jpg
+    - assets/sounds/boot.mp3
+    - assets/sounds/mouse_click.mp3
