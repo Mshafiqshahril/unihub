@@ -41,7 +41,7 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
         password: _passwordController.text.trim(),
       );
 
-      if (cred.user?.email != ADMIN_EMAIL) {
+      if (cred.user?.email != adminEmail) {
         await FirebaseAuth.instance.signOut();
         _showSnack('Access denied. Not an admin account.', isError: true);
         return;
@@ -140,7 +140,7 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.2),
+                          color: Colors.black.withValues(alpha: 0.2),
                           blurRadius: 24,
                           offset: const Offset(0, 10),
                         ),
@@ -170,7 +170,7 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,
-                    color: AppColors.textGrey.withOpacity(0.9),
+                    color: AppColors.textGrey.withValues(alpha: 0.9),
                   ),
                 ),
                 const SizedBox(height: 40),
@@ -397,7 +397,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -590,9 +590,9 @@ class _AdminOverviewTab extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _infoRow(Icons.person_rounded, 'Name', ADMIN_NAME),
+                _infoRow(Icons.person_rounded, 'Name', adminName),
                 const Divider(height: 24),
-                _infoRow(Icons.mail_rounded, 'Email', ADMIN_EMAIL),
+                _infoRow(Icons.mail_rounded, 'Email', adminEmail),
                 const Divider(height: 24),
                 _infoRow(Icons.shield_rounded, 'Role', 'Super Admin'),
               ],
@@ -615,7 +615,7 @@ class _AdminOverviewTab extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
-        splashColor: color.withOpacity(0.1),
+        splashColor: color.withValues(alpha: 0.1),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -624,7 +624,7 @@ class _AdminOverviewTab extends StatelessWidget {
             border: Border.all(color: const Color(0xFFEEEEEE), width: 1),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
+                color: Colors.black.withValues(alpha: 0.03),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -640,7 +640,7 @@ class _AdminOverviewTab extends StatelessWidget {
                     height: 42,
                     width: 42,
                     decoration: BoxDecoration(
-                      color: color.withOpacity(0.12),
+                      color: color.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(icon, color: color, size: 22),
@@ -649,7 +649,7 @@ class _AdminOverviewTab extends StatelessWidget {
                     Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 12,
-                      color: AppColors.textGrey.withOpacity(0.5),
+                      color: AppColors.textGrey.withValues(alpha: 0.5),
                     ),
                 ],
               ),
@@ -799,7 +799,7 @@ class _AdminAnnouncementPageState extends State<AdminAnnouncementPage> {
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -994,8 +994,8 @@ class _CreateTabState extends State<_CreateTab> {
         'target': _selectedTarget,
         'type': _isPoster ? 'poster' : 'general',
         'imageUrl': imageUrl,
-        'adminName': ADMIN_NAME,
-        'adminEmail': ADMIN_EMAIL,
+        'adminName': adminName,
+        'adminEmail': adminEmail,
         'createdAt': FieldValue.serverTimestamp(),
         'active': true,
       };
@@ -1081,10 +1081,10 @@ class _CreateTabState extends State<_CreateTab> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: _accentColor.withOpacity(0.08),
+                color: _accentColor.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
-                  color: _accentColor.withOpacity(0.3),
+                  color: _accentColor.withValues(alpha: 0.3),
                   width: 1.2,
                 ),
               ),
@@ -1099,7 +1099,7 @@ class _CreateTabState extends State<_CreateTab> {
                           : 'Announcement will appear in "Recent Feed". Set an expiry date to delete it automatically.',
                       style: TextStyle(
                         fontSize: 12,
-                        color: _accentColor.withOpacity(0.95),
+                        color: _accentColor.withValues(alpha: 0.95),
                         height: 1.4,
                         fontWeight: FontWeight.w500,
                       ),
@@ -1141,7 +1141,7 @@ class _CreateTabState extends State<_CreateTab> {
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? color.withOpacity(0.10)
+                              ? color.withValues(alpha: 0.10)
                               : Colors.white,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
@@ -1159,7 +1159,7 @@ class _CreateTabState extends State<_CreateTab> {
                                   decoration: BoxDecoration(
                                     color: isSelected
                                         ? color
-                                        : color.withOpacity(0.12),
+                                        : color.withValues(alpha: 0.12),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Icon(
@@ -1395,7 +1395,7 @@ class _CreateTabState extends State<_CreateTab> {
                   decoration: BoxDecoration(
                     color: _validUntil == null
                         ? AppColors.inputFill
-                        : _accentColor.withOpacity(0.08),
+                        : _accentColor.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                       color: _validUntil == null
@@ -1409,7 +1409,7 @@ class _CreateTabState extends State<_CreateTab> {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: _accentColor.withOpacity(0.12),
+                          color: _accentColor.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Icon(
@@ -1491,7 +1491,7 @@ class _CreateTabState extends State<_CreateTab> {
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
                     color: _imageFile == null && _isPoster
-                        ? _accentColor.withOpacity(0.5)
+                        ? _accentColor.withValues(alpha: 0.5)
                         : const Color(0xFFE0E0E0),
                     width: 1.5,
                   ),
@@ -1503,7 +1503,7 @@ class _CreateTabState extends State<_CreateTab> {
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: _accentColor.withOpacity(0.12),
+                              color: _accentColor.withValues(alpha: 0.12),
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
@@ -1809,8 +1809,8 @@ class _ManageTabState extends State<_ManageTab> {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isExpired
-              ? Colors.grey.withOpacity(0.3)
-              : accent.withOpacity(0.3),
+              ? Colors.grey.withValues(alpha: 0.3)
+              : accent.withValues(alpha: 0.3),
           width: isExpired ? 1 : 1.5,
         ),
       ),
@@ -1827,7 +1827,7 @@ class _ManageTabState extends State<_ManageTab> {
                     ? Container(
                         height: 60,
                         width: 60,
-                        color: accent.withOpacity(0.1),
+                        color: accent.withValues(alpha: 0.1),
                         child: Icon(
                           isPoster
                               ? Icons.image_rounded
@@ -1900,7 +1900,7 @@ class _ManageTabState extends State<_ManageTab> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 7, vertical: 3),
                             decoration: BoxDecoration(
-                              color: Colors.grey.withOpacity(0.2),
+                              color: Colors.grey.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: const Row(
@@ -1929,7 +1929,7 @@ class _ManageTabState extends State<_ManageTab> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 7, vertical: 3),
                             decoration: BoxDecoration(
-                              color: Colors.orange.withOpacity(0.2),
+                              color: Colors.orange.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: const Row(
@@ -2030,8 +2030,8 @@ class _ManageTabState extends State<_ManageTab> {
                                 horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
                               color: isExpired
-                                  ? Colors.grey.withOpacity(0.15)
-                                  : accent.withOpacity(0.12),
+                                  ? Colors.grey.withValues(alpha: 0.15)
+                                  : accent.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Row(
@@ -2234,7 +2234,7 @@ class _ManageTabState extends State<_ManageTab> {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.10),
+                color: color.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, size: 40, color: color),
@@ -2318,7 +2318,7 @@ class LockedAccountsPage extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: Colors.redAccent.withOpacity(0.15),
+                          color: Colors.redAccent.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Icon(
@@ -2384,7 +2384,7 @@ class LockedAccountsPage extends StatelessWidget {
             color: Colors.white,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: Colors.redAccent.withOpacity(0.4),
+              color: Colors.redAccent.withValues(alpha: 0.4),
               width: 1.5,
             ),
           ),
@@ -2396,7 +2396,7 @@ class LockedAccountsPage extends StatelessWidget {
                     height: 44,
                     width: 44,
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.15),
+                      color: AppColors.primary.withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                     ),
                     child: ClipOval(
@@ -2471,7 +2471,7 @@ class LockedAccountsPage extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Colors.orange.withOpacity(0.15),
+                              color: Colors.orange.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Row(
@@ -2537,7 +2537,7 @@ class LockedAccountsPage extends StatelessWidget {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: const Color(0xFF66BB6A).withOpacity(0.10),
+                color: const Color(0xFF66BB6A).withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -2771,7 +2771,7 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: isLocked
-                  ? Colors.redAccent.withOpacity(0.4)
+                  ? Colors.redAccent.withValues(alpha: 0.4)
                   : const Color(0xFFEEEEEE),
               width: isLocked ? 1.5 : 1,
             ),
@@ -2784,7 +2784,7 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
                     height: 44,
                     width: 44,
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.15),
+                      color: AppColors.primary.withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                     ),
                     child: ClipOval(
@@ -2853,7 +2853,7 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: uniColor.withOpacity(0.15),
+                              color: uniColor.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -2873,8 +2873,8 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
                               horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
                             color: isLocked
-                                ? Colors.redAccent.withOpacity(0.15)
-                                : const Color(0xFF66BB6A).withOpacity(0.15),
+                                ? Colors.redAccent.withValues(alpha: 0.15)
+                                : const Color(0xFF66BB6A).withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Row(
@@ -2910,7 +2910,7 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Colors.orange.withOpacity(0.15),
+                              color: Colors.orange.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Row(
@@ -3001,7 +3001,7 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.10),
+                color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -3266,7 +3266,7 @@ class _AdminUserDashboardPageState extends State<AdminUserDashboardPage> {
                             : null,
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primaryDark.withOpacity(0.2),
+                            color: AppColors.primaryDark.withValues(alpha: 0.2),
                             blurRadius: 16,
                             offset: const Offset(0, 6),
                           ),
@@ -3339,7 +3339,7 @@ class _AdminUserDashboardPageState extends State<AdminUserDashboardPage> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: _uniColor(uni).withOpacity(0.15),
+                                color: _uniColor(uni).withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
@@ -3375,13 +3375,13 @@ class _AdminUserDashboardPageState extends State<AdminUserDashboardPage> {
                                 horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
                               color: _isLocked
-                                  ? Colors.redAccent.withOpacity(0.15)
-                                  : const Color(0xFF66BB6A).withOpacity(0.15),
+                                  ? Colors.redAccent.withValues(alpha: 0.15)
+                                  : const Color(0xFF66BB6A).withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
                                 color: _isLocked
-                                    ? Colors.redAccent.withOpacity(0.4)
-                                    : const Color(0xFF66BB6A).withOpacity(0.4),
+                                    ? Colors.redAccent.withValues(alpha: 0.4)
+                                    : const Color(0xFF66BB6A).withValues(alpha: 0.4),
                                 width: 1,
                               ),
                             ),
@@ -3417,10 +3417,10 @@ class _AdminUserDashboardPageState extends State<AdminUserDashboardPage> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(
-                                color: Colors.orange.withOpacity(0.15),
+                                color: Colors.orange.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: Colors.orange.withOpacity(0.4),
+                                  color: Colors.orange.withValues(alpha: 0.4),
                                   width: 1,
                                 ),
                               ),
@@ -3466,7 +3466,7 @@ class _AdminUserDashboardPageState extends State<AdminUserDashboardPage> {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              color: Colors.redAccent.withOpacity(0.1),
+              color: Colors.redAccent.withValues(alpha: 0.1),
               child: Row(
                 children: [
                   const Icon(Icons.lock_rounded,
@@ -3530,7 +3530,7 @@ class _AdminUserDashboardPageState extends State<AdminUserDashboardPage> {
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -3621,7 +3621,7 @@ class _UserMarketActivityTab extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: AppColors.primary.withOpacity(0.15),
+                        color: AppColors.primary.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
@@ -3915,7 +3915,7 @@ class _UserMarketActivityTab extends StatelessWidget {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.10),
+                color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -3992,7 +3992,7 @@ class _UserLostFoundActivityTab extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEF5350).withOpacity(0.15),
+                        color: const Color(0xFFEF5350).withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
@@ -4089,8 +4089,8 @@ class _UserLostFoundActivityTab extends StatelessWidget {
                           horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
                         color: isLost
-                            ? const Color(0xFFEF5350).withOpacity(0.15)
-                            : const Color(0xFF66BB6A).withOpacity(0.15),
+                            ? const Color(0xFFEF5350).withValues(alpha: 0.15)
+                            : const Color(0xFF66BB6A).withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
@@ -4197,7 +4197,7 @@ class _UserLostFoundActivityTab extends StatelessWidget {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.10),
+                color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -4276,7 +4276,7 @@ class _UserReportsTab extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: Colors.redAccent.withOpacity(0.15),
+                        color: Colors.redAccent.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
@@ -4322,7 +4322,7 @@ class _UserReportsTab extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isPending
-              ? Colors.orange.withOpacity(0.3)
+              ? Colors.orange.withValues(alpha: 0.3)
               : const Color(0xFFEEEEEE),
           width: isPending ? 1.5 : 1,
         ),
@@ -4335,7 +4335,7 @@ class _UserReportsTab extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: Colors.redAccent.withOpacity(0.10),
+                  color: Colors.redAccent.withValues(alpha: 0.10),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
@@ -4361,8 +4361,8 @@ class _UserReportsTab extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: isPending
-                      ? Colors.orange.withOpacity(0.15)
-                      : const Color(0xFF66BB6A).withOpacity(0.15),
+                      ? Colors.orange.withValues(alpha: 0.15)
+                      : const Color(0xFF66BB6A).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -4448,7 +4448,7 @@ class _UserReportsTab extends StatelessWidget {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: const Color(0xFF66BB6A).withOpacity(0.10),
+                color: const Color(0xFF66BB6A).withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -4618,7 +4618,7 @@ class _AdminReportsTabState extends State<_AdminReportsTab> {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isPending
-              ? Colors.orange.withOpacity(0.3)
+              ? Colors.orange.withValues(alpha: 0.3)
               : const Color(0xFFEEEEEE),
           width: isPending ? 1.5 : 1,
         ),
@@ -4631,7 +4631,7 @@ class _AdminReportsTabState extends State<_AdminReportsTab> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.redAccent.withOpacity(0.10),
+                  color: Colors.redAccent.withValues(alpha: 0.10),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(
@@ -4670,8 +4670,8 @@ class _AdminReportsTabState extends State<_AdminReportsTab> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: isPending
-                      ? Colors.orange.withOpacity(0.15)
-                      : const Color(0xFF66BB6A).withOpacity(0.15),
+                      ? Colors.orange.withValues(alpha: 0.15)
+                      : const Color(0xFF66BB6A).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -4829,7 +4829,7 @@ class _AdminReportsTabState extends State<_AdminReportsTab> {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.10),
+                color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(

@@ -200,7 +200,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 title: 'Remove Photo',
                 subtitle: 'Reset to default',
                 iconColor: Colors.redAccent,
-                iconBg: Colors.redAccent.withOpacity(0.10),
+                iconBg: Colors.redAccent.withValues(alpha: 0.10),
                 onTap: () {
                   Navigator.pop(ctx);
                   _removePhoto();
@@ -240,7 +240,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 width: 42,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: iconBg ?? AppColors.primary.withOpacity(0.12),
+                  color: iconBg ?? AppColors.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
@@ -455,7 +455,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               boxShadow: [
                                 BoxShadow(
                                   color:
-                                      AppColors.primaryDark.withOpacity(0.25),
+                                      AppColors.primaryDark.withValues(alpha: 0.25),
                                   blurRadius: 20,
                                   offset: const Offset(0, 8),
                                 ),
@@ -464,7 +464,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             child: ClipOval(
                               child: _isUploading
                                   ? Container(
-                                      color: Colors.black.withOpacity(0.4),
+                                      color: Colors.black.withValues(alpha: 0.4),
                                       child: const Center(
                                         child: SizedBox(
                                           height: 28,
@@ -498,7 +498,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                             if (progress == null) return child;
                                             return Container(
                                               color: AppColors.primary
-                                                  .withOpacity(0.3),
+                                                  .withValues(alpha: 0.3),
                                               child: const Center(
                                                 child: SizedBox(
                                                   height: 24,
@@ -528,7 +528,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                   shape: BoxShape.circle,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.black.withOpacity(0.1),
+                                      color: Colors.black.withValues(alpha: 0.1),
                                       blurRadius: 8,
                                       offset: const Offset(0, 2),
                                     ),
@@ -553,7 +553,7 @@ class _ProfilePageState extends State<ProfilePage> {
                           : 'Tap to change photo',
                       style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.textGrey.withOpacity(0.9),
+                        color: AppColors.textGrey.withValues(alpha: 0.9),
                       ),
                     ),
                   ),
@@ -608,7 +608,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   _settingsTile(
                     icon: Icons.lock_reset_rounded,
                     iconColor: AppColors.primaryDark,
-                    iconBg: AppColors.primary.withOpacity(0.12),
+                    iconBg: AppColors.primary.withValues(alpha: 0.12),
                     title: 'Change Password',
                     subtitle: 'Update your account password',
                     onTap: _openChangePasswordDialog,
@@ -618,7 +618,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   _settingsTile(
                     icon: Icons.delete_outline_rounded,
                     iconColor: Colors.redAccent,
-                    iconBg: Colors.redAccent.withOpacity(0.10),
+                    iconBg: Colors.redAccent.withValues(alpha: 0.10),
                     title: 'Delete Account',
                     subtitle: 'Permanently delete your account',
                     onTap: _confirmDeleteAccount,
@@ -665,7 +665,7 @@ class _ProfilePageState extends State<ProfilePage> {
             border: Border.all(color: const Color(0xFFEEEEEE), width: 1),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
+                color: Colors.black.withValues(alpha: 0.03),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -934,8 +934,9 @@ class _ChangePasswordSheetState extends State<_ChangePasswordSheet> {
                   ),
                 ),
                 validator: (v) {
-                  if (v == null || v.isEmpty)
+                  if (v == null || v.isEmpty) {
                     return 'Confirm your new password';
+                  }
                   if (v != _newPassword.text) return 'Passwords do not match';
                   return null;
                 },
@@ -1093,7 +1094,7 @@ class _DeleteAccountSheetState extends State<_DeleteAccountSheet> {
                   height: 60,
                   width: 60,
                   decoration: BoxDecoration(
-                    color: Colors.redAccent.withOpacity(0.10),
+                    color: Colors.redAccent.withValues(alpha: 0.10),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(

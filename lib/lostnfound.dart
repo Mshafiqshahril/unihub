@@ -55,7 +55,7 @@ class _LostNFoundPageState extends State<LostNFoundPage> {
       context: context,
       barrierDismissible: true,
       barrierLabel: 'Item',
-      barrierColor: Colors.black.withOpacity(0.5),
+      barrierColor: Colors.black.withValues(alpha: 0.5),
       transitionDuration: const Duration(milliseconds: 250),
       pageBuilder: (context, animation, secondaryAnimation) {
         return _LostItemPopupModal(docId: docId);
@@ -329,7 +329,7 @@ class _LostNFoundPageState extends State<LostNFoundPage> {
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -397,7 +397,7 @@ class _LostNFoundPageState extends State<LostNFoundPage> {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -594,7 +594,7 @@ class _LostNFoundPageState extends State<LostNFoundPage> {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.10),
+                color: color.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, size: 40, color: color),
@@ -662,33 +662,6 @@ class MyLostFoundReportsPage extends StatefulWidget {
 
 class _MyLostFoundReportsPageState extends State<MyLostFoundReportsPage> {
   String _tab = 'lost';
-
-  void _openItemPopup(String docId) {
-    showGeneralDialog(
-      context: context,
-      barrierDismissible: true,
-      barrierLabel: 'Item',
-      barrierColor: Colors.black.withOpacity(0.5),
-      transitionDuration: const Duration(milliseconds: 250),
-      pageBuilder: (context, animation, secondaryAnimation) {
-        return _LostItemPopupModal(docId: docId);
-      },
-      transitionBuilder: (context, animation, secondaryAnimation, child) {
-        final curved = CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeOutBack,
-          reverseCurve: Curves.easeIn,
-        );
-        return FadeTransition(
-          opacity: animation,
-          child: ScaleTransition(
-            scale: Tween<double>(begin: 0.85, end: 1.0).animate(curved),
-            child: child,
-          ),
-        );
-      },
-    );
-  }
 
   Future<void> _deleteItem(String docId, String? imageUrl) async {
     final confirm = await showDialog<bool>(
@@ -1004,7 +977,7 @@ class _MyLostFoundReportsPageState extends State<MyLostFoundReportsPage> {
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -1127,7 +1100,7 @@ class _MyLostFoundReportsPageState extends State<MyLostFoundReportsPage> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
-                        color: accentColor.withOpacity(0.15),
+                        color: accentColor.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
@@ -1146,7 +1119,7 @@ class _MyLostFoundReportsPageState extends State<MyLostFoundReportsPage> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.2),
+                          color: Colors.grey.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: const Text(
@@ -1248,14 +1221,14 @@ class _MyLostFoundReportsPageState extends State<MyLostFoundReportsPage> {
                       child: ElevatedButton(
                         onPressed: () => _deleteItem(docId, imageUrl),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.redAccent.withOpacity(0.1),
+                          backgroundColor: Colors.redAccent.withValues(alpha: 0.1),
                           foregroundColor: Colors.redAccent,
                           elevation: 0,
                           padding: EdgeInsets.zero,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                             side: BorderSide(
-                              color: Colors.redAccent.withOpacity(0.3),
+                              color: Colors.redAccent.withValues(alpha: 0.3),
                               width: 1,
                             ),
                           ),
@@ -1302,7 +1275,7 @@ class _MyLostFoundReportsPageState extends State<MyLostFoundReportsPage> {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.10),
+                color: color.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, size: 40, color: color),
@@ -1623,7 +1596,7 @@ class _LostItemPopupModalState extends State<_LostItemPopupModal> {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             blurRadius: 40,
             offset: const Offset(0, 20),
           ),
@@ -1665,11 +1638,11 @@ class _LostItemPopupModalState extends State<_LostItemPopupModal> {
                         child: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.95),
+                            color: Colors.white.withValues(alpha: 0.95),
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.15),
+                                color: Colors.black.withValues(alpha: 0.15),
                                 blurRadius: 8,
                               ),
                             ],
@@ -1855,7 +1828,7 @@ class _LostItemPopupModalState extends State<_LostItemPopupModal> {
                             height: 40,
                             width: 40,
                             decoration: BoxDecoration(
-                              color: AppColors.primary.withOpacity(0.15),
+                              color: AppColors.primary.withValues(alpha: 0.15),
                               shape: BoxShape.circle,
                             ),
                             child: ClipOval(
@@ -1923,10 +1896,10 @@ class _LostItemPopupModalState extends State<_LostItemPopupModal> {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.08),
+                          color: AppColors.primary.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: AppColors.primary.withOpacity(0.2),
+                            color: AppColors.primary.withValues(alpha: 0.2),
                             width: 1,
                           ),
                         ),
@@ -1935,7 +1908,7 @@ class _LostItemPopupModalState extends State<_LostItemPopupModal> {
                             Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withOpacity(0.15),
+                                color: AppColors.primary.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: const Icon(
@@ -2076,10 +2049,10 @@ class _LostItemPopupModalState extends State<_LostItemPopupModal> {
                       Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF66BB6A).withOpacity(0.10),
+                          color: const Color(0xFF66BB6A).withValues(alpha: 0.10),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: const Color(0xFF66BB6A).withOpacity(0.3),
+                            color: const Color(0xFF66BB6A).withValues(alpha: 0.3),
                             width: 1,
                           ),
                         ),
@@ -2125,7 +2098,7 @@ class _LostItemPopupModalState extends State<_LostItemPopupModal> {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: accentColor.withOpacity(0.15),
+            color: accentColor.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Icon(icon, color: accentColor, size: 18),
@@ -2308,7 +2281,7 @@ class _CreateLostFoundPageState extends State<CreateLostFoundPage> {
                 width: 42,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: _accentColor.withOpacity(0.12),
+                  color: _accentColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: _accentColor, size: 22),
@@ -2640,7 +2613,7 @@ class _CreateLostFoundPageState extends State<CreateLostFoundPage> {
                               Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: _accentColor.withOpacity(0.12),
+                                  color: _accentColor.withValues(alpha: 0.12),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
@@ -2763,7 +2736,7 @@ class _CreateLostFoundPageState extends State<CreateLostFoundPage> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: isSelected ? color.withOpacity(0.10) : Colors.white,
+          color: isSelected ? color.withValues(alpha: 0.10) : Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected ? color : const Color(0xFFE0E0E0),
@@ -2778,7 +2751,7 @@ class _CreateLostFoundPageState extends State<CreateLostFoundPage> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: isSelected ? color : color.withOpacity(0.12),
+                    color: isSelected ? color : color.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(

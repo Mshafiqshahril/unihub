@@ -1,3 +1,3 @@
 // ==================== ADMIN CONFIG ====================
-const String ADMIN_EMAIL = 'admin@unihub.com';
-const String ADMIN_NAME = 'UniHub Admin';
+const String adminEmail = 'admin@unihub.com';
+const String adminName = 'UniHub Admin';

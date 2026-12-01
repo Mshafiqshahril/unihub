@@ -211,10 +211,12 @@ class _HomePageState extends State<HomePage> {
 
   String _detectBackground(String email) {
     final lower = email.toLowerCase();
-    if (lower.contains('.ukm.edu.my'))
+    if (lower.contains('.ukm.edu.my')) {
       return 'assets/images/background_ukm.jpg';
-    if (lower.contains('.upm.edu.my'))
+    }
+    if (lower.contains('.upm.edu.my')) {
       return 'assets/images/background_upm.jpg';
+    }
     if (lower.contains('.um.edu.my')) return 'assets/images/background_um.jpg';
     if (lower.contains('.uitm.edu.my')) {
       return 'assets/images/background_uitm.jpg';
@@ -241,7 +243,7 @@ class _HomePageState extends State<HomePage> {
       context: context,
       barrierDismissible: true,
       barrierLabel: 'Poster',
-      barrierColor: Colors.black.withOpacity(0.85),
+      barrierColor: Colors.black.withValues(alpha: 0.85),
       transitionDuration: const Duration(milliseconds: 250),
       pageBuilder: (context, animation, secondaryAnimation) {
         return _PosterPopupModal(data: data);
@@ -304,7 +306,7 @@ class _HomePageState extends State<HomePage> {
                       begin: Alignment.topCenter,
                       end: Alignment.center,
                       colors: [
-                        Colors.black.withOpacity(0.25),
+                        Colors.black.withValues(alpha: 0.25),
                         Colors.transparent,
                       ],
                     ),
@@ -318,9 +320,9 @@ class _HomePageState extends State<HomePage> {
                       colors: [
                         Colors.transparent,
                         Colors.transparent,
-                        AppColors.background.withOpacity(0.2),
-                        AppColors.background.withOpacity(0.6),
-                        AppColors.background.withOpacity(0.9),
+                        AppColors.background.withValues(alpha: 0.2),
+                        AppColors.background.withValues(alpha: 0.6),
+                        AppColors.background.withValues(alpha: 0.9),
                         AppColors.background,
                       ],
                       stops: const [0.0, 0.5, 0.68, 0.82, 0.93, 1.0],
@@ -361,7 +363,7 @@ class _HomePageState extends State<HomePage> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF66BB6A).withOpacity(0.12),
+                            color: const Color(0xFF66BB6A).withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Row(
@@ -451,7 +453,7 @@ class _HomePageState extends State<HomePage> {
       child: InkWell(
         onTap: _goToProfile,
         borderRadius: BorderRadius.circular(24),
-        splashColor: Colors.white.withOpacity(0.6),
+        splashColor: Colors.white.withValues(alpha: 0.6),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(24),
           child: BackdropFilter(
@@ -464,18 +466,18 @@ class _HomePageState extends State<HomePage> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    AppColors.primaryDark.withOpacity(0.6),
-                    AppColors.primary.withOpacity(0.6),
+                    AppColors.primaryDark.withValues(alpha: 0.6),
+                    AppColors.primary.withValues(alpha: 0.6),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.35),
+                  color: Colors.white.withValues(alpha: 0.35),
                   width: 1.5,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black.withValues(alpha: 0.2),
                     blurRadius: 30,
                     offset: const Offset(0, 12),
                   ),
@@ -511,7 +513,7 @@ class _HomePageState extends State<HomePage> {
                           _isLoadingUser ? '' : _userName,
                           style: TextStyle(
                             fontSize: 14,
-                            color: Colors.white.withOpacity(0.95),
+                            color: Colors.white.withValues(alpha: 0.95),
                             fontWeight: FontWeight.w500,
                           ),
                           maxLines: 1,
@@ -522,7 +524,7 @@ class _HomePageState extends State<HomePage> {
                           'Tap to view profile',
                           style: TextStyle(
                             fontSize: 11.5,
-                            color: Colors.white.withOpacity(0.8),
+                            color: Colors.white.withValues(alpha: 0.8),
                           ),
                         ),
                       ],
@@ -537,9 +539,9 @@ class _HomePageState extends State<HomePage> {
                           width: 64,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.25),
+                            color: Colors.white.withValues(alpha: 0.25),
                             border: Border.all(
-                              color: Colors.white.withOpacity(0.7),
+                              color: Colors.white.withValues(alpha: 0.7),
                               width: 2,
                             ),
                           ),
@@ -648,7 +650,7 @@ class _HomePageState extends State<HomePage> {
       width: 44,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.primary.withOpacity(0.12),
+        color: AppColors.primary.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Icon(icon, color: AppColors.primaryDark, size: 24),
@@ -659,7 +661,7 @@ class _HomePageState extends State<HomePage> {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
-        splashColor: AppColors.primary.withOpacity(0.12),
+        splashColor: AppColors.primary.withValues(alpha: 0.12),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
           decoration: BoxDecoration(
@@ -668,7 +670,7 @@ class _HomePageState extends State<HomePage> {
             border: Border.all(color: const Color(0xFFEEEEEE), width: 1),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -723,7 +725,7 @@ class _HomePageState extends State<HomePage> {
           border: Border.all(color: Colors.white, width: 2),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFFEF5350).withOpacity(0.35),
+              color: const Color(0xFFEF5350).withValues(alpha: 0.35),
               blurRadius: 6,
               offset: const Offset(0, 2),
             ),
@@ -764,7 +766,7 @@ class _HomePageState extends State<HomePage> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.12),
+                color: AppColors.primary.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Row(
@@ -894,27 +896,27 @@ class _HomePageState extends State<HomePage> {
       case 'market':
         icon = Icons.storefront_rounded;
         iconColor = AppColors.primaryDark;
-        bgColor = AppColors.primary.withOpacity(0.12);
+        bgColor = AppColors.primary.withValues(alpha: 0.12);
         break;
       case 'market_sold':
         icon = Icons.check_circle_rounded;
         iconColor = const Color(0xFF66BB6A);
-        bgColor = const Color(0xFF66BB6A).withOpacity(0.12);
+        bgColor = const Color(0xFF66BB6A).withValues(alpha: 0.12);
         break;
       case 'market_removed':
         icon = Icons.remove_circle_outline_rounded;
         iconColor = const Color(0xFFEF5350);
-        bgColor = const Color(0xFFEF5350).withOpacity(0.10);
+        bgColor = const Color(0xFFEF5350).withValues(alpha: 0.10);
         break;
       case 'lost':
         icon = Icons.search_rounded;
         iconColor = const Color(0xFFEF5350);
-        bgColor = const Color(0xFFEF5350).withOpacity(0.10);
+        bgColor = const Color(0xFFEF5350).withValues(alpha: 0.10);
         break;
       case 'found':
         icon = Icons.check_circle_outline_rounded;
         iconColor = const Color(0xFF66BB6A);
-        bgColor = const Color(0xFF66BB6A).withOpacity(0.10);
+        bgColor = const Color(0xFF66BB6A).withValues(alpha: 0.10);
         break;
       default:
         icon = Icons.notifications_none_rounded;
@@ -952,7 +954,7 @@ class _HomePageState extends State<HomePage> {
         border: Border.all(color: const Color(0xFFEEEEEE), width: 1),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -1171,12 +1173,12 @@ class _AnnouncementFeedCardState extends State<_AnnouncementFeedCard> {
         color: const Color(0xFFFFF3E0),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFFF7043).withOpacity(0.4),
+          color: const Color(0xFFFF7043).withValues(alpha: 0.4),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -1235,7 +1237,7 @@ class _AnnouncementFeedCardState extends State<_AnnouncementFeedCard> {
                 width: 42,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF7043).withOpacity(0.15),
+                  color: const Color(0xFFFF7043).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
@@ -1305,7 +1307,7 @@ class _AnnouncementFeedCardState extends State<_AnnouncementFeedCard> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF7043).withOpacity(0.1),
+                  color: const Color(0xFFFF7043).withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -1505,7 +1507,6 @@ class _AnnouncementCarouselState extends State<_AnnouncementCarousel>
 
   Widget _posterCard(Map<String, dynamic> data) {
     final title = data['title']?.toString() ?? '';
-    final message = data['message']?.toString() ?? '';
     final imageUrl = data['imageUrl']?.toString();
     final createdAt = data['createdAt'] as Timestamp?;
     final source = data['source']?.toString() ?? '';
@@ -1523,14 +1524,14 @@ class _AnnouncementCarouselState extends State<_AnnouncementCarousel>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              accentColor.withOpacity(0.95),
-              accentColor.withOpacity(0.75),
+              accentColor.withValues(alpha: 0.95),
+              accentColor.withValues(alpha: 0.75),
             ],
           ),
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: accentColor.withOpacity(0.3),
+              color: accentColor.withValues(alpha: 0.3),
               blurRadius: 16,
               offset: const Offset(0, 8),
             ),
@@ -1564,10 +1565,10 @@ class _AnnouncementCarouselState extends State<_AnnouncementCarousel>
                         end: Alignment.bottomCenter,
                         colors: [
                           accentColor
-                              .withOpacity(0.0), // atas — fully transparent
-                          accentColor.withOpacity(0.35), // 40%
-                          accentColor.withOpacity(0.75), // 75%
-                          accentColor.withOpacity(0.95), // bottom — solid
+                              .withValues(alpha: 0.0), // atas — fully transparent
+                          accentColor.withValues(alpha: 0.35), // 40%
+                          accentColor.withValues(alpha: 0.75), // 75%
+                          accentColor.withValues(alpha: 0.95), // bottom — solid
                         ],
                         stops: const [0.0, 0.4, 0.75, 1.0],
                       ),
@@ -1587,7 +1588,7 @@ class _AnnouncementCarouselState extends State<_AnnouncementCarousel>
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        Colors.black.withOpacity(0.3),
+                        Colors.black.withValues(alpha: 0.3),
                         Colors.transparent,
                       ],
                     ),
@@ -1597,7 +1598,7 @@ class _AnnouncementCarouselState extends State<_AnnouncementCarousel>
                       Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.25),
+                          color: Colors.white.withValues(alpha: 0.25),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Icon(
@@ -1611,7 +1612,7 @@ class _AnnouncementCarouselState extends State<_AnnouncementCarousel>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.25),
+                          color: Colors.white.withValues(alpha: 0.25),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: const Text(
@@ -1687,7 +1688,7 @@ class _AnnouncementCarouselState extends State<_AnnouncementCarousel>
                                         style: TextStyle(
                                           fontSize: 10.5,
                                           fontWeight: FontWeight.w600,
-                                          color: Colors.white.withOpacity(0.95),
+                                          color: Colors.white.withValues(alpha: 0.95),
                                           shadows: const [
                                             Shadow(
                                               color: Colors.black45,
@@ -1710,7 +1711,7 @@ class _AnnouncementCarouselState extends State<_AnnouncementCarousel>
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.35),
+                                  color: Colors.black.withValues(alpha: 0.35),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
@@ -1735,7 +1736,7 @@ class _AnnouncementCarouselState extends State<_AnnouncementCarousel>
                             Icon(
                               Icons.schedule_rounded,
                               size: 10,
-                              color: Colors.white.withOpacity(0.85),
+                              color: Colors.white.withValues(alpha: 0.85),
                             ),
                             const SizedBox(width: 3),
                             Text(
@@ -1743,7 +1744,7 @@ class _AnnouncementCarouselState extends State<_AnnouncementCarousel>
                               style: TextStyle(
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.w500,
-                                color: Colors.white.withOpacity(0.85),
+                                color: Colors.white.withValues(alpha: 0.85),
                                 shadows: const [
                                   Shadow(
                                     color: Colors.black38,
@@ -1856,8 +1857,8 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
       final x = -position.dx * (scale - 1);
       final y = -position.dy * (scale - 1);
       final zoomed = Matrix4.identity()
-        ..translate(x, y)
-        ..scale(scale);
+        ..translateByDouble(x, y, 0, 1)
+        ..scaleByDouble(scale, scale, scale, 1);
 
       _zoomAnimation = Matrix4Tween(
         begin: _transformController.value,
@@ -1903,12 +1904,12 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.5),
+                      color: Colors.black.withValues(alpha: 0.5),
                       blurRadius: 40,
                       offset: const Offset(0, 20),
                     ),
                     BoxShadow(
-                      color: AppColors.primary.withOpacity(0.3),
+                      color: AppColors.primary.withValues(alpha: 0.3),
                       blurRadius: 60,
                       spreadRadius: -10,
                     ),
@@ -1985,10 +1986,10 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                               child: Container(
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.6),
+                                  color: Colors.black.withValues(alpha: 0.6),
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: Colors.white.withOpacity(0.3),
+                                    color: Colors.white.withValues(alpha: 0.3),
                                     width: 1,
                                   ),
                                 ),
@@ -2008,10 +2009,10 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 10, vertical: 6),
                                 decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.6),
+                                  color: Colors.black.withValues(alpha: 0.6),
                                   borderRadius: BorderRadius.circular(20),
                                   border: Border.all(
-                                    color: Colors.white.withOpacity(0.2),
+                                    color: Colors.white.withValues(alpha: 0.2),
                                     width: 1,
                                   ),
                                 ),
@@ -2112,7 +2113,7 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                                     _timeAgo(createdAt.toDate()),
                                     style: TextStyle(
                                       fontSize: 11,
-                                      color: Colors.white.withOpacity(0.6),
+                                      color: Colors.white.withValues(alpha: 0.6),
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -2127,7 +2128,7 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: 13,
-                                  color: Colors.white.withOpacity(0.75),
+                                  color: Colors.white.withValues(alpha: 0.75),
                                   height: 1.5,
                                 ),
                               ),
@@ -2138,7 +2139,7 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                                 Container(
                                   padding: const EdgeInsets.all(5),
                                   decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.15),
+                                    color: Colors.white.withValues(alpha: 0.15),
                                     shape: BoxShape.circle,
                                   ),
                                   child: const Icon(
@@ -2153,7 +2154,7 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                                   style: TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.white.withOpacity(0.9),
+                                    color: Colors.white.withValues(alpha: 0.9),
                                   ),
                                 ),
                                 const Spacer(),
@@ -2162,10 +2163,10 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 8, vertical: 4),
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.12),
+                                      color: Colors.white.withValues(alpha: 0.12),
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(
-                                        color: Colors.white.withOpacity(0.2),
+                                        color: Colors.white.withValues(alpha: 0.2),
                                         width: 1,
                                       ),
                                     ),
@@ -2175,7 +2176,7 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                                         Icon(
                                           Icons.schedule_rounded,
                                           size: 10,
-                                          color: Colors.white.withOpacity(0.8),
+                                          color: Colors.white.withValues(alpha: 0.8),
                                         ),
                                         const SizedBox(width: 4),
                                         Text(
@@ -2184,7 +2185,7 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                                             fontSize: 10,
                                             fontWeight: FontWeight.w600,
                                             color:
-                                                Colors.white.withOpacity(0.8),
+                                                Colors.white.withValues(alpha: 0.8),
                                           ),
                                         ),
                                       ],
@@ -2199,14 +2200,14 @@ class _PosterPopupModalState extends State<_PosterPopupModal>
                                 Icon(
                                   Icons.pinch_rounded,
                                   size: 11,
-                                  color: Colors.white.withOpacity(0.4),
+                                  color: Colors.white.withValues(alpha: 0.4),
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
                                   'Pinch to zoom · Double tap · Tap outside to close',
                                   style: TextStyle(
                                     fontSize: 10,
-                                    color: Colors.white.withOpacity(0.4),
+                                    color: Colors.white.withValues(alpha: 0.4),
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),

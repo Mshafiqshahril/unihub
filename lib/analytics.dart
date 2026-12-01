@@ -157,7 +157,7 @@ class _AdminAnalyticsTabState extends State<AdminAnalyticsTab> {
                                               horizontal: 10, vertical: 5),
                                           decoration: BoxDecoration(
                                             color: const Color(0xFF66BB6A)
-                                                .withOpacity(0.12),
+                                                .withValues(alpha: 0.12),
                                             borderRadius:
                                                 BorderRadius.circular(20),
                                           ),
@@ -191,7 +191,7 @@ class _AdminAnalyticsTabState extends State<AdminAnalyticsTab> {
                                           style: TextStyle(
                                             fontSize: 11,
                                             color: AppColors.textGrey
-                                                .withOpacity(0.8),
+                                                .withValues(alpha: 0.8),
                                             fontStyle: FontStyle.italic,
                                           ),
                                         ),
@@ -422,7 +422,7 @@ class _AdminAnalyticsTabState extends State<AdminAnalyticsTab> {
             height: 40,
             width: 40,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: color, size: 20),
@@ -454,7 +454,7 @@ class _AdminAnalyticsTabState extends State<AdminAnalyticsTab> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
@@ -491,7 +491,7 @@ class _AdminAnalyticsTabState extends State<AdminAnalyticsTab> {
             height: 36,
             width: 36,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: color, size: 18),
@@ -534,7 +534,7 @@ class _AdminAnalyticsTabState extends State<AdminAnalyticsTab> {
             height: 60,
             width: 60,
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.10),
+              color: AppColors.primary.withValues(alpha: 0.10),
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -601,7 +601,7 @@ class _AdminAnalyticsTabState extends State<AdminAnalyticsTab> {
                               end: Alignment.topCenter,
                               colors: [
                                 AppColors.primary,
-                                AppColors.primary.withOpacity(0.5),
+                                AppColors.primary.withValues(alpha: 0.5),
                               ],
                             ),
                             borderRadius: BorderRadius.circular(6),
@@ -687,7 +687,7 @@ class _AdminAnalyticsTabState extends State<AdminAnalyticsTab> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 7, vertical: 2),
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.15),
+                        color: color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(

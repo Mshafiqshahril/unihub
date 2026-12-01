@@ -217,7 +217,7 @@ class _MyCirclePageState extends State<MyCirclePage> {
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -396,7 +396,7 @@ class _JoinByCodeDialogState extends State<_JoinByCodeDialog> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.12),
+              color: AppColors.primary.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
@@ -445,10 +445,10 @@ class _JoinByCodeDialogState extends State<_JoinByCodeDialog> {
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 8,
-                color: AppColors.primary.withOpacity(0.3),
+                color: AppColors.primary.withValues(alpha: 0.3),
               ),
               filled: true,
-              fillColor: AppColors.primary.withOpacity(0.08),
+              fillColor: AppColors.primary.withValues(alpha: 0.08),
               contentPadding: const EdgeInsets.symmetric(vertical: 16),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -457,7 +457,7 @@ class _JoinByCodeDialogState extends State<_JoinByCodeDialog> {
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
                 borderSide: BorderSide(
-                  color: AppColors.primary.withOpacity(0.2),
+                  color: AppColors.primary.withValues(alpha: 0.2),
                   width: 1.5,
                 ),
               ),
@@ -645,13 +645,13 @@ class _MyRoomsList extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: isAdmin
-                  ? AppColors.primary.withOpacity(0.4)
+                  ? AppColors.primary.withValues(alpha: 0.4)
                   : const Color(0xFFEEEEEE),
               width: isAdmin ? 1.5 : 1,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
+                color: Colors.black.withValues(alpha: 0.03),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -666,7 +666,7 @@ class _MyRoomsList extends StatelessWidget {
                     height: 56,
                     width: 56,
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.15),
+                      color: AppColors.primary.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: ClipRRect(
@@ -705,7 +705,7 @@ class _MyRoomsList extends StatelessWidget {
                           border: Border.all(color: Colors.white, width: 2),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.redAccent.withOpacity(0.4),
+                              color: Colors.redAccent.withValues(alpha: 0.4),
                               blurRadius: 6,
                               offset: const Offset(0, 2),
                             ),
@@ -794,8 +794,8 @@ class _MyRoomsList extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: (maxMembers > 0 && memberCount >= maxMembers)
-                        ? Colors.orange.withOpacity(0.15)
-                        : AppColors.primary.withOpacity(0.12),
+                        ? Colors.orange.withValues(alpha: 0.15)
+                        : AppColors.primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -937,12 +937,12 @@ class _DiscoverRoomsList extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color:
-              isFull ? Colors.orange.withOpacity(0.4) : const Color(0xFFEEEEEE),
+              isFull ? Colors.orange.withValues(alpha: 0.4) : const Color(0xFFEEEEEE),
           width: isFull ? 1.5 : 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -954,7 +954,7 @@ class _DiscoverRoomsList extends StatelessWidget {
             height: 56,
             width: 56,
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.15),
+              color: AppColors.primary.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(12),
             ),
             child: ClipRRect(
@@ -1031,7 +1031,7 @@ class _DiscoverRoomsList extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: Colors.orange.withOpacity(0.15),
+                          color: Colors.orange.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: const Text(
@@ -1181,7 +1181,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
 
   bool _isPublic = true;
   bool _isCreating = false;
-  List<String> _selectedMemberIds = [];
+  final List<String> _selectedMemberIds = [];
   String _searchQuery = '';
 
   @override
@@ -1394,7 +1394,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
                               Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withOpacity(0.12),
+                                  color: AppColors.primary.withValues(alpha: 0.12),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
@@ -1602,7 +1602,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.15),
+                          color: AppColors.primary.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -1751,7 +1751,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color:
-              isSelected ? AppColors.primary.withOpacity(0.10) : Colors.white,
+              isSelected ? AppColors.primary.withValues(alpha: 0.10) : Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected ? AppColors.primary : const Color(0xFFE0E0E0),
@@ -1768,7 +1768,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? AppColors.primary
-                        : AppColors.primary.withOpacity(0.12),
+                        : AppColors.primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
@@ -1821,7 +1821,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
         return Container(
           padding: const EdgeInsets.only(left: 8, right: 4, top: 4, bottom: 4),
           decoration: BoxDecoration(
-            color: AppColors.primary.withOpacity(0.15),
+            color: AppColors.primary.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(20),
           ),
           child: Row(
@@ -1944,7 +1944,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
                         height: 36,
                         width: 36,
                         decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.15),
+                          color: AppColors.primary.withValues(alpha: 0.15),
                           shape: BoxShape.circle,
                         ),
                         child: ClipOval(
@@ -2337,7 +2337,7 @@ class _CircleRoomChatPageState extends State<CircleRoomChatPage> {
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, -2),
                 ),
@@ -2384,7 +2384,7 @@ class _CircleRoomChatPageState extends State<CircleRoomChatPage> {
                     width: 46,
                     decoration: BoxDecoration(
                       color: _isSending
-                          ? AppColors.primary.withOpacity(0.5)
+                          ? AppColors.primary.withValues(alpha: 0.5)
                           : AppColors.primaryDark,
                       shape: BoxShape.circle,
                     ),
@@ -2439,7 +2439,7 @@ class _CircleRoomChatPageState extends State<CircleRoomChatPage> {
                 width: 32,
                 margin: const EdgeInsets.only(right: 8),
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.15),
+                  color: AppColors.primary.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
                 child: ClipOval(
@@ -2484,7 +2484,7 @@ class _CircleRoomChatPageState extends State<CircleRoomChatPage> {
                           ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.03),
+                        color: Colors.black.withValues(alpha: 0.03),
                         blurRadius: 6,
                         offset: const Offset(0, 2),
                       ),
@@ -2508,7 +2508,7 @@ class _CircleRoomChatPageState extends State<CircleRoomChatPage> {
                           style: TextStyle(
                             fontSize: 10,
                             color: isMe
-                                ? Colors.white.withOpacity(0.75)
+                                ? Colors.white.withValues(alpha: 0.75)
                                 : AppColors.textGrey,
                             fontWeight: FontWeight.w500,
                           ),
@@ -2536,7 +2536,7 @@ class _CircleRoomChatPageState extends State<CircleRoomChatPage> {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.10),
+                color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -2651,7 +2651,7 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
       ),
     );
 
-    if (confirm != true) return;
+    if (confirm != true || !mounted) return;
 
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -2742,7 +2742,7 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
       ),
     );
 
-    if (confirm != true) return;
+    if (confirm != true || !mounted) return;
 
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -3016,7 +3016,7 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
                               height: 64,
                               width: 64,
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withOpacity(0.15),
+                                color: AppColors.primary.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               child: ClipRRect(
@@ -3064,7 +3064,7 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
                                               horizontal: 6, vertical: 2),
                                           decoration: BoxDecoration(
                                             color: AppColors.primary
-                                                .withOpacity(0.15),
+                                                .withValues(alpha: 0.15),
                                             borderRadius:
                                                 BorderRadius.circular(6),
                                           ),
@@ -3165,10 +3165,10 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
                               Container(
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withOpacity(0.08),
+                                  color: AppColors.primary.withValues(alpha: 0.08),
                                   borderRadius: BorderRadius.circular(14),
                                   border: Border.all(
-                                    color: AppColors.primary.withOpacity(0.3),
+                                    color: AppColors.primary.withValues(alpha: 0.3),
                                     width: 1.5,
                                   ),
                                 ),
@@ -3258,10 +3258,10 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 14, horizontal: 16),
                                 decoration: BoxDecoration(
-                                  color: Colors.orange.withOpacity(0.1),
+                                  color: Colors.orange.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: Colors.orange.withOpacity(0.3),
+                                    color: Colors.orange.withValues(alpha: 0.3),
                                     width: 1.5,
                                   ),
                                 ),
@@ -3309,7 +3309,7 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
                                     else
                                       Icon(
                                         Icons.chevron_right_rounded,
-                                        color: Colors.orange.withOpacity(0.7),
+                                        color: Colors.orange.withValues(alpha: 0.7),
                                         size: 20,
                                       ),
                                   ],
@@ -3383,10 +3383,10 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: color.withOpacity(0.3),
+              color: color.withValues(alpha: 0.3),
               width: 1.5,
             ),
           ),
@@ -3449,7 +3449,7 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
                       height: 44,
                       width: 44,
                       decoration: BoxDecoration(
-                        color: AppColors.primary.withOpacity(0.15),
+                        color: AppColors.primary.withValues(alpha: 0.15),
                         shape: BoxShape.circle,
                       ),
                       child: ClipOval(
@@ -3498,7 +3498,7 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
                                       horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
                                     color:
-                                        AppColors.primaryDark.withOpacity(0.15),
+                                        AppColors.primaryDark.withValues(alpha: 0.15),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
@@ -3518,7 +3518,7 @@ class _GroupInfoSheetState extends State<_GroupInfoSheet> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: AppColors.primary.withOpacity(0.15),
+                                    color: AppColors.primary.withValues(alpha: 0.15),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
@@ -3839,7 +3839,7 @@ class _EditRoomPageState extends State<EditRoomPage> {
                               Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withOpacity(0.12),
+                                  color: AppColors.primary.withValues(alpha: 0.12),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
@@ -4107,7 +4107,7 @@ class _EditRoomPageState extends State<EditRoomPage> {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color:
-              isSelected ? AppColors.primary.withOpacity(0.10) : Colors.white,
+              isSelected ? AppColors.primary.withValues(alpha: 0.10) : Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected ? AppColors.primary : const Color(0xFFE0E0E0),
@@ -4124,7 +4124,7 @@ class _EditRoomPageState extends State<EditRoomPage> {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? AppColors.primary
-                        : AppColors.primary.withOpacity(0.12),
+                        : AppColors.primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
@@ -4221,7 +4221,7 @@ class _UserAvatar extends StatelessWidget {
 
         if (photo == null || photo.isEmpty) {
           return Container(
-            color: AppColors.primary.withOpacity(0.15),
+            color: AppColors.primary.withValues(alpha: 0.15),
             alignment: Alignment.center,
             child: Icon(
               Icons.person_rounded,
@@ -4235,7 +4235,7 @@ class _UserAvatar extends StatelessWidget {
           photo,
           fit: BoxFit.cover,
           errorBuilder: (_, __, ___) => Container(
-            color: AppColors.primary.withOpacity(0.15),
+            color: AppColors.primary.withValues(alpha: 0.15),
             alignment: Alignment.center,
             child: Icon(
               Icons.person_rounded,
@@ -4284,7 +4284,7 @@ Widget _emptyState({
             height: 80,
             width: 80,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.10),
+              color: color.withValues(alpha: 0.10),
               shape: BoxShape.circle,
             ),
             child: Icon(icon, size: 40, color: color),

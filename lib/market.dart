@@ -50,7 +50,7 @@ class _MarketPageState extends State<MarketPage> {
   void _openProductDetail(Map<String, dynamic> data) async {
     final result = await showDialog<Map<String, dynamic>>(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.5),
+      barrierColor: Colors.black.withValues(alpha: 0.5),
       builder: (_) => _ProductDetailDialog(data: data),
     );
 
@@ -268,7 +268,7 @@ class _MarketPageState extends State<MarketPage> {
               height: 90,
               width: 90,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.10),
+                color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -327,7 +327,7 @@ class _MarketPageState extends State<MarketPage> {
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -583,7 +583,7 @@ class _ProductDetailDialog extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.5),
+                        color: Colors.black.withValues(alpha: 0.5),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -628,7 +628,7 @@ class _ProductDetailDialog extends StatelessWidget {
                           height: 36,
                           width: 36,
                           decoration: BoxDecoration(
-                            color: AppColors.primary.withOpacity(0.12),
+                            color: AppColors.primary.withValues(alpha: 0.12),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
@@ -893,7 +893,7 @@ class _MyListingsPage extends StatelessWidget {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: Colors.redAccent.withOpacity(0.10),
+                color: Colors.redAccent.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -947,7 +947,7 @@ class _MyListingsPage extends StatelessWidget {
               height: 90,
               width: 90,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.10),
+                color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -1014,7 +1014,7 @@ class _MyListingsPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -1657,7 +1657,7 @@ class _PostProductSheetState extends State<_PostProductSheet> {
                 width: 42,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.12),
+                  color: AppColors.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: AppColors.primaryDark, size: 22),
@@ -1857,7 +1857,7 @@ class _PostProductSheetState extends State<_PostProductSheet> {
                                 height: 50,
                                 width: 50,
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withOpacity(0.15),
+                                  color: AppColors.primary.withValues(alpha: 0.15),
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
@@ -2181,7 +2181,7 @@ class _EditProductSheetState extends State<_EditProductSheet> {
                 width: 42,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.12),
+                  color: AppColors.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: AppColors.primaryDark, size: 22),
@@ -2395,7 +2395,7 @@ class _EditProductSheetState extends State<_EditProductSheet> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 12, vertical: 8),
                               decoration: BoxDecoration(
-                                color: Colors.black.withOpacity(0.6),
+                                color: Colors.black.withValues(alpha: 0.6),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: const Row(

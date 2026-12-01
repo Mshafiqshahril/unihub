@@ -4,7 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'colors.dart';
 
 // Reason options
-const List<String> REPORT_REASONS = [
+const List<String> reportReasons = [
   'Fake or scam listing',
   'Offensive or inappropriate content',
   'Spam or misleading',
@@ -176,7 +176,7 @@ Future<void> openReportSellerDialog({
                         height: 64,
                         width: 64,
                         decoration: BoxDecoration(
-                          color: Colors.redAccent.withOpacity(0.10),
+                          color: Colors.redAccent.withValues(alpha: 0.10),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
@@ -220,7 +220,7 @@ Future<void> openReportSellerDialog({
                     ),
                     const SizedBox(height: 10),
 
-                    ...REPORT_REASONS.map((reason) {
+                    ...reportReasons.map((reason) {
                       final isSelected = selectedReason == reason;
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 8),
@@ -234,7 +234,7 @@ Future<void> openReportSellerDialog({
                                 horizontal: 14, vertical: 14),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? AppColors.primary.withOpacity(0.1)
+                                  ? AppColors.primary.withValues(alpha: 0.1)
                                   : AppColors.inputFill,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(

@@ -232,7 +232,7 @@ class _ChatListPageState extends State<ChatListPage> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 20, vertical: 10),
-                        color: AppColors.primary.withOpacity(0.05),
+                        color: AppColors.primary.withValues(alpha: 0.05),
                         child: Row(
                           children: [
                             GestureDetector(
@@ -367,7 +367,7 @@ class _ChatListPageState extends State<ChatListPage> {
 
         return Material(
           color: isSelected
-              ? AppColors.primary.withOpacity(0.08)
+              ? AppColors.primary.withValues(alpha: 0.08)
               : Colors.transparent,
           child: InkWell(
             onTap: () {
@@ -434,7 +434,7 @@ class _ChatListPageState extends State<ChatListPage> {
                         width: 52,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.primary.withOpacity(0.15),
+                          color: AppColors.primary.withValues(alpha: 0.15),
                         ),
                         child: ClipOval(
                           child: (displayPhoto == null || displayPhoto.isEmpty)
@@ -567,7 +567,7 @@ class _ChatListPageState extends State<ChatListPage> {
               height: 90,
               width: 90,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.10),
+                color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -877,7 +877,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                   width: 38,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.primary.withOpacity(0.15),
+                    color: AppColors.primary.withValues(alpha: 0.15),
                   ),
                   child: ClipOval(
                     child: (_displayPhoto == null || _displayPhoto!.isEmpty)
@@ -1001,7 +1001,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, -2),
                 ),
@@ -1048,7 +1048,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                     width: 46,
                     decoration: BoxDecoration(
                       color: _isSending
-                          ? AppColors.primary.withOpacity(0.5)
+                          ? AppColors.primary.withValues(alpha: 0.5)
                           : AppColors.primary,
                       shape: BoxShape.circle,
                     ),
@@ -1104,7 +1104,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                       ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.03),
+                    color: Colors.black.withValues(alpha: 0.03),
                     blurRadius: 6,
                     offset: const Offset(0, 2),
                   ),
@@ -1128,7 +1128,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                       style: TextStyle(
                         fontSize: 10,
                         color: isMe
-                            ? Colors.white.withOpacity(0.75)
+                            ? Colors.white.withValues(alpha: 0.75)
                             : AppColors.textGrey,
                         fontWeight: FontWeight.w500,
                       ),
@@ -1171,15 +1171,15 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
     }
 
     final textMain = isMe ? Colors.white : AppColors.textDark;
-    final textSub = isMe ? Colors.white.withOpacity(0.85) : AppColors.textGrey;
+    final textSub = isMe ? Colors.white.withValues(alpha: 0.85) : AppColors.textGrey;
 
     Widget imageArea() {
       Widget placeholder() => Container(
             height: 150,
             width: double.infinity,
             color: isMe
-                ? Colors.white.withOpacity(0.15)
-                : AppColors.primary.withOpacity(0.10),
+                ? Colors.white.withValues(alpha: 0.15)
+                : AppColors.primary.withValues(alpha: 0.10),
             alignment: Alignment.center,
             child: Icon(
               Icons.storefront_rounded,
@@ -1202,7 +1202,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                     if (progress == null) return child;
                     return Container(
                       height: 150,
-                      color: AppColors.primary.withOpacity(0.10),
+                      color: AppColors.primary.withValues(alpha: 0.10),
                       alignment: Alignment.center,
                       child: const SizedBox(
                         height: 22,
@@ -1267,7 +1267,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                     : Border.all(color: const Color(0xFFEEEEEE), width: 1),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.03),
+                    color: Colors.black.withValues(alpha: 0.03),
                     blurRadius: 6,
                     offset: const Offset(0, 2),
                   ),
@@ -1286,7 +1286,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                       width: double.infinity,
                       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                       color: isMe
-                          ? Colors.white.withOpacity(0.15)
+                          ? Colors.white.withValues(alpha: 0.15)
                           : AppColors.inputFill,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1356,7 +1356,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                             style: TextStyle(
                               fontSize: 10,
                               color: isMe
-                                  ? Colors.white.withOpacity(0.75)
+                                  ? Colors.white.withValues(alpha: 0.75)
                                   : AppColors.textGrey,
                               fontWeight: FontWeight.w500,
                             ),
@@ -1389,15 +1389,15 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
 
     final accent = isLost ? const Color(0xFFEF5350) : const Color(0xFF66BB6A);
     final textMain = isMe ? Colors.white : AppColors.textDark;
-    final textSub = isMe ? Colors.white.withOpacity(0.85) : AppColors.textGrey;
+    final textSub = isMe ? Colors.white.withValues(alpha: 0.85) : AppColors.textGrey;
 
     Widget imageArea() {
       Widget placeholder() => Container(
             height: 150,
             width: double.infinity,
             color: isMe
-                ? Colors.white.withOpacity(0.15)
-                : accent.withOpacity(0.10),
+                ? Colors.white.withValues(alpha: 0.15)
+                : accent.withValues(alpha: 0.10),
             alignment: Alignment.center,
             child: Icon(
               isLost ? Icons.search_rounded : Icons.inventory_2_rounded,
@@ -1420,7 +1420,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                     if (progress == null) return child;
                     return Container(
                       height: 150,
-                      color: AppColors.primary.withOpacity(0.10),
+                      color: AppColors.primary.withValues(alpha: 0.10),
                       alignment: Alignment.center,
                       child: const SizedBox(
                         height: 22,
@@ -1483,7 +1483,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                     : Border.all(color: const Color(0xFFEEEEEE), width: 1),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.03),
+                    color: Colors.black.withValues(alpha: 0.03),
                     blurRadius: 6,
                     offset: const Offset(0, 2),
                   ),
@@ -1501,7 +1501,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                     width: double.infinity,
                     padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                     color: isMe
-                        ? Colors.white.withOpacity(0.15)
+                        ? Colors.white.withValues(alpha: 0.15)
                         : AppColors.inputFill,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1583,7 +1583,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
                             style: TextStyle(
                               fontSize: 10,
                               color: isMe
-                                  ? Colors.white.withOpacity(0.75)
+                                  ? Colors.white.withValues(alpha: 0.75)
                                   : AppColors.textGrey,
                               fontWeight: FontWeight.w500,
                             ),
@@ -1610,10 +1610,10 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           decoration: BoxDecoration(
-            color: const Color(0xFF66BB6A).withOpacity(0.10),
+            color: const Color(0xFF66BB6A).withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: const Color(0xFF66BB6A).withOpacity(0.3),
+              color: const Color(0xFF66BB6A).withValues(alpha: 0.3),
               width: 1,
             ),
           ),
@@ -1656,7 +1656,7 @@ class _ChatRoomPageState extends State<ChatRoomPage> {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.10),
+                color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -1791,7 +1791,7 @@ class UserProfileView extends StatelessWidget {
                           : null,
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.primaryDark.withOpacity(0.25),
+                          color: AppColors.primaryDark.withValues(alpha: 0.25),
                           blurRadius: 24,
                           offset: const Offset(0, 10),
                         ),
@@ -1839,7 +1839,7 @@ class UserProfileView extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.10),
+                      color: AppColors.primary.withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -1909,10 +1909,10 @@ class UserProfileView extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
-                        color: Colors.orange.withOpacity(0.12),
+                        color: Colors.orange.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: Colors.orange.withOpacity(0.3),
+                          color: Colors.orange.withValues(alpha: 0.3),
                           width: 1,
                         ),
                       ),

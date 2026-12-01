@@ -59,7 +59,7 @@ class UniHubApp extends StatelessWidget {
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
             elevation: 0,
-            shadowColor: AppColors.primary.withOpacity(0.3),
+            shadowColor: AppColors.primary.withValues(alpha: 0.3),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
             ),
@@ -217,7 +217,7 @@ class _SplashScreen extends StatelessWidget {
                 fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) => Container(
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.12),
+                    color: AppColors.primary.withValues(alpha: 0.12),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -351,7 +351,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                 width: 110,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.12),
+                  color: AppColors.primary.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -377,7 +377,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
-                  color: AppColors.textGrey.withOpacity(0.9),
+                  color: AppColors.textGrey.withValues(alpha: 0.9),
                   height: 1.5,
                 ),
               ),
@@ -409,7 +409,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                     Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFE082).withOpacity(0.5),
+                        color: const Color(0xFFFFE082).withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Icon(
@@ -452,7 +452,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
-                  color: AppColors.textGrey.withOpacity(0.85),
+                  color: AppColors.textGrey.withValues(alpha: 0.85),
                   height: 1.6,
                 ),
               ),
@@ -793,8 +793,8 @@ class _AuthScreenState extends State<AuthScreen>
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                           colors: [
-                            AppColors.primary.withOpacity(0.25),
-                            AppColors.primary.withOpacity(0.10),
+                            AppColors.primary.withValues(alpha: 0.25),
+                            AppColors.primary.withValues(alpha: 0.10),
                           ],
                         ),
                         shape: BoxShape.circle,
@@ -874,13 +874,13 @@ class _AuthScreenState extends State<AuthScreen>
                     gradient: LinearGradient(
                       colors: [
                         AppColors.primary,
-                        AppColors.primary.withOpacity(0.85),
+                        AppColors.primary.withValues(alpha: 0.85),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(11),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.primary.withOpacity(0.3),
+                        color: AppColors.primary.withValues(alpha: 0.3),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
@@ -1335,7 +1335,7 @@ class _ForgotPasswordSheetState extends State<_ForgotPasswordSheet> {
               height: 60,
               width: 60,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.12),
+                color: AppColors.primary.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -1436,7 +1436,7 @@ class _ForgotPasswordSheetState extends State<_ForgotPasswordSheet> {
             height: 70,
             width: 70,
             decoration: BoxDecoration(
-              color: const Color(0xFF66BB6A).withOpacity(0.12),
+              color: const Color(0xFF66BB6A).withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -1462,7 +1462,7 @@ class _ForgotPasswordSheetState extends State<_ForgotPasswordSheet> {
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 13.5,
-            color: AppColors.textGrey.withOpacity(0.9),
+            color: AppColors.textGrey.withValues(alpha: 0.9),
             height: 1.5,
           ),
         ),
