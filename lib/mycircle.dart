@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
@@ -317,48 +318,32 @@ class _JoinByCodeDialogState extends State<_JoinByCodeDialog> {
     setState(() => _isJoining = true);
 
     try {
-      final snap = await FirebaseFirestore.instance
-          .collection('circles')
-          .where('inviteCode', isEqualTo: code)
-          .limit(1)
-          .get();
-
-      if (snap.docs.isEmpty) {
-        if (!mounted) return;
-        _showSnack('Invalid code. No room found.', isError: true);
-        setState(() => _isJoining = false);
-        return;
-      }
-
-      final roomDoc = snap.docs.first;
-      final data = roomDoc.data();
-      final memberIds = List<String>.from(data['memberIds'] ?? []);
-      final maxMembers = (data['maxMembers'] ?? 0) as int;
-
-      if (memberIds.contains(user.uid)) {
-        if (!mounted) return;
-        _showSnack('You are already a member of this room',
-            isError: false, isWarning: true);
-        setState(() => _isJoining = false);
-        return;
-      }
-
-      // Check max limit
-      if (maxMembers > 0 && memberIds.length >= maxMembers) {
-        if (!mounted) return;
-        _showSnack('Room is full ($maxMembers/$maxMembers)', isError: true);
-        setState(() => _isJoining = false);
-        return;
-      }
-
-      await roomDoc.reference.update({
-        'memberIds': FieldValue.arrayUnion([user.uid]),
-        'memberCount': FieldValue.increment(1),
-      });
+      // Dibuat di server (Cloud Function) supaya room private
+      // tak perlu dibuka untuk dibaca semua user.
+      final result =
+          await FirebaseFunctions.instanceFor(region: 'asia-southeast1')
+              .httpsCallable('joinCircleByCode')
+              .call({'code': code});
+      final data = Map<String, dynamic>.from(result.data as Map);
 
       if (!mounted) return;
-      Navigator.pop(context);
-      _showSnack('Joined "${data['name']}"!', isError: false);
+      switch (data['status']) {
+        case 'joined':
+          Navigator.pop(context);
+          _showSnack('Joined "${data['name']}"!', isError: false);
+          return;
+        case 'already':
+          _showSnack('You are already a member of this room',
+              isError: false, isWarning: true);
+          break;
+        case 'full':
+          _showSnack('Room is full (${data['max']}/${data['max']})',
+              isError: true);
+          break;
+        default:
+          _showSnack('Invalid code. No room found.', isError: true);
+      }
+      setState(() => _isJoining = false);
     } catch (e) {
       if (!mounted) return;
       _showSnack('Failed: $e', isError: true);
@@ -1223,19 +1208,6 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
     }
   }
 
-  Future<String> _generateUniqueCode() async {
-    for (int i = 0; i < 10; i++) {
-      final code = _generateInviteCode();
-      final check = await FirebaseFirestore.instance
-          .collection('circles')
-          .where('inviteCode', isEqualTo: code)
-          .limit(1)
-          .get();
-      if (check.docs.isEmpty) return code;
-    }
-    return _generateInviteCode();
-  }
-
   Future<void> _createRoom() async {
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
@@ -1287,7 +1259,7 @@ class _CreateRoomPageState extends State<CreateRoomPage> {
       }
 
       final allMembers = {user.uid, ..._selectedMemberIds}.toList();
-      final inviteCode = await _generateUniqueCode();
+      final inviteCode = _generateInviteCode();
 
       await FirebaseFirestore.instance.collection('circles').add({
         'name': _nameController.text.trim(),

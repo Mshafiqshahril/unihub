@@ -18,6 +18,7 @@
 
 const { onDocumentCreated } = require("firebase-functions/v2/firestore");
 const { onSchedule } = require("firebase-functions/v2/scheduler");
+const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { setGlobalOptions, logger } = require("firebase-functions/v2");
 const { initializeApp } = require("firebase-admin/app");
 const {
@@ -248,3 +249,81 @@ exports.deleteExpiredAnnouncements = onSchedule(
     logger.info(`Jumlah dipadam: ${expired.size}`);
   }
 );
+
+// ==================== REPORT: KIRAAN & AUTO-LOCK ====================
+// Dibuat di server: app tak dibenarkan ubah akaun user lain.
+// Kunci bila 3 orang BERLAINAN ada report yang masih pending.
+const LOCK_THRESHOLD = 3;
+
+exports.handleReportCreated = onDocumentCreated(
+  "reports/{reportId}",
+  async (event) => {
+    const sellerId = event.data?.data()?.sellerId;
+    if (typeof sellerId !== "string" || !sellerId) return;
+
+    const db = getFirestore();
+    const sellerRef = db.collection("users").doc(sellerId);
+
+    await db.runTransaction(async (tx) => {
+      const seller = await tx.get(sellerRef);
+      const reports = await tx.get(
+        db.collection("reports").where("sellerId", "==", sellerId)
+      );
+      if (!seller.exists) return;
+
+      const reporters = new Set(
+        reports.docs
+          .filter((d) => d.get("status") === "pending")
+          .map((d) => d.get("reporterId"))
+      );
+      const update = { reportCount: reports.size };
+      if (
+        reporters.size >= LOCK_THRESHOLD &&
+        seller.get("status") !== "locked"
+      ) {
+        update.status = "locked";
+        update.lockedAt = FieldValue.serverTimestamp();
+        update.lockedReason = "Auto-locked: 3+ reports received";
+      }
+      tx.update(sellerRef, update);
+    });
+  }
+);
+
+// ==================== MASUK CIRCLE GUNA KOD JEMPUTAN ====================
+// Dibuat di server supaya room private tak perlu dibuka untuk dibaca semua.
+exports.joinCircleByCode = onCall(async (request) => {
+  const uid = request.auth?.uid;
+  if (!uid || request.auth.token.email_verified !== true) {
+    throw new HttpsError("unauthenticated", "Please login first");
+  }
+  const code = (request.data?.code ?? "").toString().trim().toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(code)) return { status: "invalid" };
+
+  const db = getFirestore();
+  return db.runTransaction(async (tx) => {
+    const me = await tx.get(db.collection("users").doc(uid));
+    if (me.get("status") === "locked") {
+      throw new HttpsError("permission-denied", "Account is locked");
+    }
+
+    const found = await tx.get(
+      db.collection("circles").where("inviteCode", "==", code).limit(1)
+    );
+    if (found.empty) return { status: "invalid" };
+
+    const room = found.docs[0];
+    const members = room.get("memberIds") || [];
+    const max = room.get("maxMembers") || 0;
+    const name = (room.get("name") || "Room").toString();
+
+    if (members.includes(uid)) return { status: "already", name };
+    if (max > 0 && members.length >= max) return { status: "full", name, max };
+
+    tx.update(room.ref, {
+      memberIds: FieldValue.arrayUnion(uid),
+      memberCount: members.length + 1,
+    });
+    return { status: "joined", name };
+  });
+});

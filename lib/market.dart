@@ -1419,22 +1419,18 @@ class _MyListingsPage extends StatelessWidget {
     try {
       List<String> chatIds = [];
       try {
+        // Chat seller sendiri sahaja (rules tak benarkan baca chat orang lain)
+        final uid = FirebaseAuth.instance.currentUser?.uid;
         final chats = await FirebaseFirestore.instance
             .collection('chats')
-            .where('productId', isEqualTo: docId)
+            .where('participants', arrayContains: uid)
             .get();
-        chatIds = chats.docs.map((d) => d.id).toList();
-      } catch (_) {
-        try {
-          final allChats =
-              await FirebaseFirestore.instance.collection('chats').get();
-          for (final chatDoc in allChats.docs) {
-            final chatData = chatDoc.data();
-            if (chatData['productId'] == docId) {
-              chatIds.add(chatDoc.id);
-            }
-          }
-        } catch (_) {}
+        chatIds = chats.docs
+            .where((d) => d.data()['productId'] == docId)
+            .map((d) => d.id)
+            .toList();
+      } catch (e) {
+        debugPrint('Failed to load buyer chats: $e');
       }
 
       for (final chatId in chatIds) {

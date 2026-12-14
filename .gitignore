@@ -48,3 +48,6 @@ app.*.map.json
 /android/build/
 
 /release/
+/.tmp_rules/
+*-debug.log
+/android/.kotlin/

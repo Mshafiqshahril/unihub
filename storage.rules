@@ -1,0 +1,74 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Gambar dalam app dipapar guna download URL (ada token sendiri),
+    // jadi paparan tak bergantung pada rules 'read' di bawah.
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Mesti sama dengan adminEmail dalam lib/admin_config.dart
+    function isAdmin() {
+      return signedIn() && request.auth.token.email == 'admin@unihub.com';
+    }
+
+    function isVerified() {
+      return signedIn()
+        && (request.auth.token.email_verified == true || isAdmin());
+    }
+
+    function underLimit() {
+      return request.resource.size < 10 * 1024 * 1024;
+    }
+
+    // profile_images/{uid}.jpg
+    match /profile_images/{fileName} {
+      function isMine() {
+        return signedIn() && fileName == request.auth.uid + '.jpg';
+      }
+      allow read: if signedIn();
+      allow create, update: if isVerified() && isMine() && underLimit();
+      allow delete: if isMine() || isAdmin();
+    }
+
+    // product_images/{uid}_{timestamp}.jpg
+    match /product_images/{fileName} {
+      function isMine() {
+        return signedIn() && fileName.matches(request.auth.uid + '_.*');
+      }
+      allow read: if signedIn();
+      allow create, update: if isVerified() && isMine() && underLimit();
+      allow delete: if isMine() || isAdmin();
+    }
+
+    // lost_items/{uid}/{timestamp}.jpg
+    match /lost_items/{userId}/{fileName} {
+      allow read: if signedIn();
+      allow create, update: if isVerified()
+        && request.auth.uid == userId && underLimit();
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == userId);
+    }
+
+    // circles/{uid}/{timestamp}.jpg
+    match /circles/{userId}/{fileName} {
+      allow read: if signedIn();
+      allow create, update: if isVerified()
+        && request.auth.uid == userId && underLimit();
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == userId);
+    }
+
+    // announcements/{timestamp}.jpg — admin sahaja
+    match /announcements/{fileName} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && underLimit();
+      allow delete: if isAdmin();
+    }
+
+    // Selain di atas: tutup
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

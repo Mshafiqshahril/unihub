@@ -76,7 +76,6 @@ Future<void> openReportSellerDialog({
                 ? 'Other: ${otherController.text.trim()}'
                 : selectedReason!;
 
-            // 1. Save report
             await FirebaseFirestore.instance.collection('reports').add({
               'sellerId': sellerId,
               'sellerName': sellerName,
@@ -88,36 +87,17 @@ Future<void> openReportSellerDialog({
               'status': 'pending',
             });
 
-            // 2. Increment report count on seller
-            final sellerRef =
-                FirebaseFirestore.instance.collection('users').doc(sellerId);
-
-            await sellerRef.set({
-              'reportCount': FieldValue.increment(1),
-            }, SetOptions(merge: true));
-
-            // 3. Check if >= 3 reports → auto lock
-            final sellerDoc = await sellerRef.get();
-            final reportCount = (sellerDoc.data()?['reportCount'] ?? 0) as int;
-
-            if (reportCount >= 3) {
-              await sellerRef.update({
-                'status': 'locked',
-                'lockedAt': FieldValue.serverTimestamp(),
-                'lockedReason': 'Auto-locked: 3+ reports received',
-              });
-            }
+            // Kiraan report & auto-lock dibuat oleh Cloud Function
+            // handleReportCreated (app tak boleh ubah akaun user lain).
 
             if (!context.mounted) return;
             Navigator.pop(context);
 
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(
-                  reportCount >= 3
-                      ? 'Report submitted. Seller account auto-locked.'
-                      : 'Report submitted. Thank you.',
-                  style: const TextStyle(fontWeight: FontWeight.w500),
+                content: const Text(
+                  'Report submitted. Thank you.',
+                  style: TextStyle(fontWeight: FontWeight.w500),
                 ),
                 backgroundColor: AppColors.primaryDark,
                 behavior: SnackBarBehavior.floating,

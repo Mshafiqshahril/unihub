@@ -167,7 +167,10 @@ class _AuthGateState extends State<AuthGate> {
           return const _SplashScreen();
         }
 
-        final user = snapshot.data;
+        // currentUser dikemas kini oleh reload(); snapshot masih objek lama
+        final user = snapshot.data == null
+            ? null
+            : FirebaseAuth.instance.currentUser;
 
         if (user == null) {
           _homeClickPlayedFor = null;
@@ -176,7 +179,11 @@ class _AuthGateState extends State<AuthGate> {
         }
 
         if (!user.emailVerified) {
-          return const VerifyEmailScreen();
+          return VerifyEmailScreen(
+            onVerified: () {
+              if (mounted) setState(() {});
+            },
+          );
         }
 
         // Bunyi klik sekali setiap kali masuk homepage
@@ -246,7 +253,10 @@ class _SplashScreen extends StatelessWidget {
 
 // ==================== VERIFY EMAIL SCREEN ====================
 class VerifyEmailScreen extends StatefulWidget {
-  const VerifyEmailScreen({super.key});
+  /// Dipanggil bila email dah disahkan, supaya AuthGate buka homepage.
+  final VoidCallback onVerified;
+
+  const VerifyEmailScreen({super.key, required this.onVerified});
 
   @override
   State<VerifyEmailScreen> createState() => _VerifyEmailScreenState();
@@ -270,7 +280,12 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
       if (!mounted) return;
 
       if (refreshed != null && refreshed.emailVerified) {
+        // Token lama masih kata "belum verified" — server rules perlukan
+        // token baru sebelum homepage baca data.
+        await refreshed.getIdToken(true);
+        if (!mounted) return;
         _showSnack('Email verified successfully!', isError: false);
+        widget.onVerified();
       } else {
         _showSnack(
           'Email not verified yet. Check your inbox (and spam folder).',

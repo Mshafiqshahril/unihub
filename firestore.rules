@@ -1,0 +1,250 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==================== HELPERS ====================
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Mesti sama dengan adminEmail dalam lib/admin_config.dart
+    function isAdmin() {
+      return signedIn() && request.auth.token.email == 'admin@unihub.com';
+    }
+
+    function isVerified() {
+      return signedIn()
+        && (request.auth.token.email_verified == true || isAdmin());
+    }
+
+    // Email verified DAN akaun tak dikunci. Digunakan untuk semua tulisan.
+    function isActive() {
+      let me = /databases/$(database)/documents/users/$(request.auth.uid);
+      return isVerified()
+        && (!exists(me) || get(me).data.get('status', 'active') != 'locked');
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // ==================== USERS ====================
+    match /users/{userId} {
+      function isSelf() {
+        return signedIn() && request.auth.uid == userId;
+      }
+
+      allow read: if isSelf() || isVerified();
+
+      // Signup berlaku sebelum email disahkan, jadi isSelf() sahaja
+      allow create: if isSelf()
+        && request.resource.data.get('status', 'active') == 'active'
+        && request.resource.data.get('reportCount', 0) == 0
+        && request.resource.data.get('email', request.auth.token.email).lower()
+             == request.auth.token.email.lower();
+
+      // User tak boleh unlock diri sendiri atau ubah kiraan report
+      allow update: if isAdmin()
+        || (isSelf() && !changedKeys().hasAny([
+             'uid', 'email', 'createdAt',
+             'status', 'reportCount', 'lockedAt', 'lockedReason'
+           ]));
+
+      // Akaun terkunci tak boleh padam doc untuk reset status
+      allow delete: if isAdmin()
+        || (isSelf() && resource.data.get('status', 'active') != 'locked');
+    }
+
+    // ==================== ANNOUNCEMENTS ====================
+    match /announcements/{docId} {
+      allow read: if isVerified();
+      allow write: if isAdmin();
+    }
+
+    // ==================== RECENT FEED ====================
+    match /activities/{docId} {
+      allow read: if isVerified();
+      allow create: if isActive()
+        && request.resource.data.userId == request.auth.uid;
+      allow delete: if isAdmin()
+        || (isVerified() && resource.data.userId == request.auth.uid);
+    }
+
+    // ==================== MARKET ====================
+    match /products/{docId} {
+      allow read: if isVerified();
+      allow create: if isActive()
+        && request.resource.data.sellerId == request.auth.uid;
+      allow update: if isAdmin()
+        || (isActive()
+            && resource.data.sellerId == request.auth.uid
+            && request.resource.data.sellerId == request.auth.uid);
+      allow delete: if isAdmin()
+        || (isVerified() && resource.data.sellerId == request.auth.uid);
+    }
+
+    // ==================== LOST & FOUND ====================
+    match /lost_items/{docId} {
+      allow read: if isVerified();
+      allow create: if isActive()
+        && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin()
+        || (isActive()
+            && resource.data.userId == request.auth.uid
+            && request.resource.data.userId == request.auth.uid);
+      allow delete: if isAdmin()
+        || (isVerified() && resource.data.userId == request.auth.uid);
+    }
+
+    // ==================== REPORTS ====================
+    // reportCount & auto-lock dibuat oleh Cloud Function handleReportCreated
+    match /reports/{docId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if isActive()
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.sellerId != request.auth.uid
+        && request.resource.data.status == 'pending';
+    }
+
+    // ==================== CHAT PERIBADI ====================
+    match /chats/{chatId} {
+      function inChat(data) {
+        return request.auth.uid in data.participants;
+      }
+
+      // resource == null: app semak sama ada chat dah wujud
+      allow get: if isVerified() && (resource == null || inChat(resource.data));
+      allow list: if isVerified() && inChat(resource.data);
+
+      allow create: if isActive()
+        && inChat(request.resource.data)
+        && request.resource.data.participants.size() == 2
+        && chatId in [
+             request.resource.data.participants[0] + '_'
+               + request.resource.data.participants[1],
+             request.resource.data.participants[1] + '_'
+               + request.resource.data.participants[0]
+           ];
+
+      allow update: if isActive()
+        && inChat(resource.data)
+        && request.resource.data.participants == resource.data.participants;
+
+      allow delete: if isVerified() && inChat(resource.data);
+
+      match /messages/{msgId} {
+        function inParentChat() {
+          return request.auth.uid in get(
+            /databases/$(database)/documents/chats/$(chatId)
+          ).data.participants;
+        }
+
+        // Satu-satunya mesej 'system' yang app hantar
+        function isSoldNotice() {
+          return request.resource.data.senderId == 'system'
+            && request.resource.data.type == 'system'
+            && request.resource.data.text
+                 == 'This item has been sold! Thank you for your interest.';
+        }
+
+        allow read: if isVerified() && inParentChat();
+        allow create: if isActive() && inParentChat()
+          && (request.resource.data.senderId == request.auth.uid
+              || isSoldNotice());
+        allow delete: if isVerified()
+          && resource.data.senderId == request.auth.uid;
+      }
+    }
+
+    // ==================== CIRCLES ====================
+    // Masuk guna kod jemputan: Cloud Function joinCircleByCode
+    match /circles/{circleId} {
+      function isMember(data) {
+        return request.auth.uid in data.memberIds;
+      }
+
+      function isCircleAdmin(data) {
+        return request.auth.uid == data.creatorId
+          || request.auth.uid in data.get('adminIds', []);
+      }
+
+      function oldMembers() {
+        return resource.data.memberIds.toSet();
+      }
+
+      function newMembers() {
+        return request.resource.data.memberIds.toSet();
+      }
+
+      function adminEdit() {
+        return isCircleAdmin(resource.data)
+          && !changedKeys().hasAny(['creatorId', 'inviteCode', 'createdAt'])
+          && resource.data.creatorId in request.resource.data.memberIds;
+      }
+
+      // Hantar mesej / tanda dah baca
+      function chatMetaEdit() {
+        return isMember(resource.data)
+          && changedKeys().hasOnly([
+               'lastMessage', 'lastMessageAt', 'lastSenderId',
+               'lastReadTimestamp', 'unreadCount'
+             ]);
+      }
+
+      // Keluar: cuma boleh buang diri sendiri
+      function leaving() {
+        return isMember(resource.data)
+          && changedKeys().hasOnly([
+               'memberIds', 'memberCount', 'unreadCount', 'lastReadTimestamp'
+             ])
+          && oldMembers().difference(newMembers()) == [request.auth.uid].toSet()
+          && newMembers().difference(oldMembers()).size() == 0;
+      }
+
+      // Masuk room public: cuma boleh tambah diri sendiri, ikut had ahli
+      function joiningPublic() {
+        return resource.data.isPublic == true
+          && changedKeys().hasOnly(['memberIds', 'memberCount'])
+          && newMembers().difference(oldMembers()) == [request.auth.uid].toSet()
+          && oldMembers().difference(newMembers()).size() == 0
+          && (resource.data.get('maxMembers', 0) == 0
+              || newMembers().size() <= resource.data.maxMembers);
+      }
+
+      allow get: if isVerified() && (resource == null
+        || resource.data.isPublic == true || isMember(resource.data));
+      allow list: if isVerified()
+        && (resource.data.isPublic == true || isMember(resource.data));
+
+      allow create: if isActive()
+        && request.resource.data.creatorId == request.auth.uid
+        && request.resource.data.adminIds == [request.auth.uid]
+        && isMember(request.resource.data);
+
+      allow update: if isActive()
+        && (adminEdit() || chatMetaEdit() || leaving() || joiningPublic());
+
+      allow delete: if isAdmin()
+        || (isVerified() && isCircleAdmin(resource.data));
+
+      match /messages/{msgId} {
+        function inParentCircle() {
+          return request.auth.uid in get(
+            /databases/$(database)/documents/circles/$(circleId)
+          ).data.memberIds;
+        }
+
+        allow read: if isVerified() && inParentCircle();
+        allow create: if isActive() && inParentCircle()
+          && request.resource.data.senderId == request.auth.uid;
+        allow delete: if isVerified()
+          && resource.data.senderId == request.auth.uid;
+      }
+    }
+
+    // Selain di atas: tutup
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
