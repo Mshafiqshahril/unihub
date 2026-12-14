@@ -47,3 +47,4 @@ app.*.map.json
 # Build output tambahan
 /android/build/
 
+/release/
