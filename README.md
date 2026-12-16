@@ -5,7 +5,7 @@
 <h1 align="center">UniHub</h1>
 
 <p align="center">
-  A campus community app for Android: buy and sell, recover lost items, and chat with your circles.
+  A campus community app for Android: buy and sell, report lost and found items at your university, and chat with your circles.
 </p>
 
 <p align="center">
